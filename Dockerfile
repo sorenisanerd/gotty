@@ -15,7 +15,7 @@ COPY --from=js-build /gotty/js/node_modules /gotty/js/node_modules
 COPY --from=js-build /gotty/bindata/static/js /gotty/bindata/static/js
 RUN CGO_ENABLED=0 make
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache add ca-certificates bash
 WORKDIR /root
 COPY --from=go-build /gotty/gotty /usr/bin/
